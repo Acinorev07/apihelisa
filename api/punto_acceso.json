@@ -11,7 +11,10 @@
             "create_tercero":"/KansasWS/set/thirdParty2_0",
             "lista_documentos":"/KansasWS/get/listDocument",
             "summary_documento": "/KansasWS/summary/document",
-            "add_supplier":"/KansasWS/set/supplier"
+            "add_supplier":"/KansasWS/set/supplier",
+            "detalles_movimientos":"/KansasWS/summary/billDetails"
+            
+
             
         },
         "q10":{

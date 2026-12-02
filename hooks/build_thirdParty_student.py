@@ -47,7 +47,7 @@ def build_thirdParty_student(response, year_est):
         segundo_apellido,
         primer_nombre,
         segundo_nombre
-    )
+    ).upper()
 
     nombre_completo = solicitar_obligatorio(
         mensaje=build_name,
@@ -56,6 +56,8 @@ def build_thirdParty_student(response, year_est):
 
     if isinstance(nombre_completo, dict):
         return nombre_completo
+
+    nombre_completo = nombre_completo.upper()
 
     # 3. Obtener el régimen desde el JSON
     regimenes = equivalencias["regimen_tag"]
@@ -103,7 +105,7 @@ def build_thirdParty_student(response, year_est):
                 "value": 0
             },
             "firstLastName": primer_apellido,
-            "name": nombre_completo.upper(),
+            "name": nombre_completo,
             "id": documento_identidad,
             "checkDigit": "",
             "regimen": {

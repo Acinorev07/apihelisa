@@ -523,19 +523,56 @@ def insertar_documento():
         
     return response
 
+
+def obtener_detalle_documento():
+
+    url = obtener_url(
+        "helisa",
+        "detalles_movimientos"
+
+    )
+    fecha = {
+        "date": {
+            "day": 4,
+            "month": 11,
+            "year": 2026
+        },
+        "dateEnd": {
+            "day":  4,
+            "month": 11,
+            "year": 2026
+        },
+        "documentType": "NIED"
+    }
+
+   # Convertir el diccionario a texto JSON.
+    json_data = json.dumps(
+        fecha,
+        separators=(",", ":")
+    )
+
+    response = POST(url, json_data)
+
+    if response is not None:
+        print("Código HTTP:", response.status_code)
+        print("Respuesta:")
+        print(response.text)
+
 if __name__ == "__main__":
+
+    obtener_detalle_documento()
     # insertar_documento()
     # # generar_documento_helisa()
-    id_pago = 55008
+    # id_pago = 55008
 
-    respuesta = obtener_recibo_pago_factura(id_pago)
+    # respuesta = obtener_recibo_pago_factura(id_pago)
 
 
-    print(json.dumps(
-        respuesta,
-        indent=4,
-        ensure_ascii=False
-    ))
+    # print(json.dumps(
+    #     respuesta,
+    #     indent=4,
+    #     ensure_ascii=False
+    # ))
     
 
 

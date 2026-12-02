@@ -11,6 +11,7 @@ from services.q10.obtener_estudiante import obtener_estudiante
 from hooks.validarDi import validar_documento_tercero
 from hooks.obtener_archivo_json import cargar_archivo
 import copy
+import json
 
 # ---------------------------------------------------------
 # FUNCIONES AUXILIARES
@@ -103,16 +104,14 @@ def obtener_datos_tercero(factura):
                 "No se pudo consultar el estudiante en Q10."
             )
 
-        identificacion = (
-            estudiante.get("Numero_identificacion")
-            or estudiante.get("Numero_identificacion_estudiante")
-            or factura.get("Numero_identificacion_estudiante")
-        )
+        identificacion = estudiante.get("Numero_identificacion")
+    
+
 
         nombre = (
-            estudiante.get("Nombre_completo")
-            or nombre_estudiante
-        )
+                estudiante.get("Primer_nombre") + " " +
+                estudiante.get("Primer_apellido")
+            ).title()
 
     elif nombre_tercero:
         tercero = obtener_tercero(
@@ -124,15 +123,10 @@ def obtener_datos_tercero(factura):
                 "No se pudo consultar el tercero en Q10."
             )
 
-        identificacion = (
-            tercero.get("Numero_identificacion")
-            or factura.get("Numero_identificacion_tercero")
-        )
+        identificacion = tercero.get("Numero_identificacion")
+        
 
-        nombre = (
-            tercero.get("Nombre_completo")
-            or nombre_tercero
-        )
+        nombre = tercero.get("Nombre_completo")
 
     else:
         raise ValueError(
@@ -386,7 +380,7 @@ def generar_partida_doble(facturas):
 
             # 3. Construir concepto.
             concepto = (
-                f"{nombre}-{numero_factura}-{codigo_cc}"
+                f"{nombre}-FE{numero_factura}-{codigo_cc}"
             )
 
             # 4. Obtener débitos de los pagos válidos.
@@ -766,6 +760,14 @@ def generar_documento_helisa(facturas):
     siguiente_documento = str(
         int(ultimo_documento) + 1
     ).zfill(8)
+
+
+    print("\nFacturas dentro de Generar_documento_helisa: ")
+    print(json.dumps(
+        facturas[3],
+        indent=4,
+        ensure_ascii=False
+    ))  
 
     # 3. Generar todos los movimientos.
     resultado = generar_partida_doble(

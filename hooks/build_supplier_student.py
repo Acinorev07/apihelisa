@@ -104,7 +104,7 @@ def build_supplier_student(response, year_est):
                 "telephones": "0000" if telefono == "" else telefono,
                 "cellphone": celular,
                 "fax": "",
-                "city": ciudad,
+                "city": "68001" if ciudad == "" else ciudad,
                 "postalCode": "",
                 "email": correo,
                 "zone": correo,
