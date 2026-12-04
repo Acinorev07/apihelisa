@@ -10,6 +10,7 @@ from services.q10.obtener_tercero import obtener_tercero
 from services.q10.obtener_estudiante import obtener_estudiante
 from hooks.validarDi import validar_documento_tercero
 from hooks.obtener_archivo_json import cargar_archivo
+from dateutil.relativedelta import relativedelta
 import copy
 import json
 
@@ -702,8 +703,13 @@ def generar_documento_helisa(facturas):
     fecha_documento = fechas.pop()
 
     # 2. Consultar consecutivos del mes de contabilización.
-    fecha_inicial = fecha_documento.replace(day=1)
-
+    fecha_inicial = (
+        fecha_documento.replace(day=1)
+        - relativedelta(months=1)
+        )
+    # Este codigo monthrange obtiene (1,31) para diciembre y con [1] le decimos que 
+    # nos de el primer dia del mes
+    
     ultimo_dia = monthrange(
         fecha_documento.year,
         fecha_documento.month
