@@ -98,7 +98,7 @@ def menu_q10():
                 for factura in response:
                     numero_factura = factura.get("Numero_factura")
                     #     print(f"{fecha_factura}/{nombre}/{producto.get("Codigo_producto")}/{producto.get("Nombre_producto")}/{factura.get("Numero_factura")}/{producto.get("Valor_unidad")}/{factura.get("Valor_total")}/{producto.get("Valor_descuento")}/{producto.get("Valor_a_pagar")}/{len(factura["Notas_credito"])}/{len(factura["Pagos"])}/{producto.get("Nombre_periodo")}")
-                    if numero_factura == "26002":
+                    if numero_factura == "25983":
                     
                                 print(json.dumps(
                                     factura,

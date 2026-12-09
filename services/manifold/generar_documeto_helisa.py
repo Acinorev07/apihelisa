@@ -70,7 +70,7 @@ def obtener_centro_costo(factura, equivalencias):
     )
 
     if codigo_encontrado is None:
-        return "062001", ""
+        return "020101", ""
 
     centro = equivalencias.get(codigo_encontrado)
 

@@ -558,9 +558,35 @@ def obtener_detalle_documento():
         print("Respuesta:")
         print(response.text)
 
+
+def obtener_cuenta(codigo_producto):
+
+    contabilidad = cargar_archivo(
+        "clasificacion_contable_productos.json"
+    )
+
+    producto_cuenta = contabilidad["producto-cuenta"]
+
+
+    cuenta_credito = producto_cuenta.get(
+        codigo_producto
+    )
+
+    return cuenta_credito
+
 if __name__ == "__main__":
 
-    obtener_detalle_documento()
+    codigo_factura="DERECERT"
+    contabilidad = obtener_cuenta(codigo_producto=codigo_factura)
+
+
+    print(json.dumps(
+        contabilidad,
+        indent=4,
+        ensure_ascii=False
+        )
+    )
+    # obtener_detalle_documento()
     # insertar_documento()
     # # generar_documento_helisa()
     # id_pago = 55008

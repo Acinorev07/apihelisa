@@ -70,3 +70,6 @@ Así podrás descargar la lista actualizada desde tus otros computadores.
 
 
 ***********************************************************************************************************************************************************************************************************************
+🟡 Paso 3. Si PowerShell bloquea la activación
+Si aparece un error indicando que la ejecución de scripts está deshabilitada, ejecuta:
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
