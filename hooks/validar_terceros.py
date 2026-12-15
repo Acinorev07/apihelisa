@@ -1,5 +1,5 @@
 
-from services.helisa.obtener_tercero import obtener_tercero
+from services.helisa.obtener_tercero import obtener_tercero_helisa
 from hooks.validarDi import validar_documento_tercero
 from hooks.obtener_estudiante_tercero import obtener_estudiante_tercero
 from hooks.validar_tercero_helisa import validar_tercero_helisa
@@ -71,7 +71,7 @@ def validar_terceros(datos):
     # Consultar cada identificación una sola vez.
     for identificacion, informacion in terceros_q10.items():
 
-        respuesta = obtener_tercero(
+        respuesta = obtener_tercero_helisa(
             informacion["fecha_consulta"],
             identificacion,
         )

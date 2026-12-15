@@ -62,7 +62,7 @@ def validar_cuenta_factura(facturas):
 
                 factura_grupos["sin_clasificar"].append(producto)
 
-            elif cuenta.startswith("4160"):
+            elif cuenta.startswith("4"):
 
                 factura_grupos["ingresos"].append(producto)
 

@@ -76,8 +76,8 @@ def menu_manifold():
                     clasificacion_sin_recibo = None
 
                     params = {
-                        "fecha_inicio": "2026-12-07",
-                        "fecha_fin": "2026-12-07",
+                        "fecha_inicio": "2026-12-09",
+                        "fecha_fin": "2026-12-09",
                         "codigo_persona": "",
                         "consecutivo_tercero": "",
                         "codigo_producto": "",

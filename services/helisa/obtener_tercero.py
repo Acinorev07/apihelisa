@@ -5,7 +5,7 @@ from hooks.validarDi import validar_documento_tercero
 from api.helisa.route import GET_TERCERO
 import json
 
-def obtener_tercero(fecha, docId):
+def obtener_tercero_helisa(fecha, docId):
 
     url = obtener_url(
             "helisa",

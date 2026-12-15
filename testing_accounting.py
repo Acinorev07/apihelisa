@@ -576,16 +576,16 @@ def obtener_cuenta(codigo_producto):
 
 if __name__ == "__main__":
 
-    codigo_factura="DERECERT"
-    contabilidad = obtener_cuenta(codigo_producto=codigo_factura)
+    # codigo_factura="DERECERT"
+    # contabilidad = obtener_cuenta(codigo_producto=codigo_factura)
 
 
-    print(json.dumps(
-        contabilidad,
-        indent=4,
-        ensure_ascii=False
-        )
-    )
+    # print(json.dumps(
+    #     contabilidad,
+    #     indent=4,
+    #     ensure_ascii=False
+    #     )
+    # )
     # obtener_detalle_documento()
     # insertar_documento()
     # # generar_documento_helisa()
@@ -607,8 +607,8 @@ if __name__ == "__main__":
     #     "todas_las_facturas_q10.json"
     # )
 
-    # # errores_consulta = []
-    # # terceros_correctos = []
+    errores_consulta = []
+    terceros_correctos = []
 
     # # identificaciones = set()
 
@@ -643,21 +643,44 @@ if __name__ == "__main__":
 
     # print(f"Identificaciones únicas: {len(identificaciones)}")
 
-    # # Consultar cada tercero una sola vez
-    # fecha = "2026-11-21"
+    # Consultar cada tercero una sola vez
+    fecha = "2026-11-21"
+
+    identificacion = "1096956883"
 
     # for identificacion in identificaciones:
 
     #     try:
-    #         respuesta_http = obtener_tercero(
-    #             fecha,
-    #             identificacion
-    #         )
+    respuesta_http = obtener_tercero(
+        fecha,
+        identificacion
+    )
 
-    #         resultado = validar_tercero_helisa(
-    #             respuesta=respuesta_http,
-    #             identificacion=identificacion
+    print(respuesta_http)
+
+    resultado = validar_tercero_helisa(
+        respuesta=respuesta_http,
+        identificacion=identificacion
+    )
+
+    proveedores = resultado.get("proveedores", [])
+
+    codigo_proveedor = (
+        proveedores[0].get("code")
+        if proveedores
+        else None
+    )
+
+    print(codigo_proveedor)
+
+    # print(
+    #     json.dumps(
+    #         resultado.get("proveedores"),
+    #         indent=4,
+    #         ensure_ascii=False
     #         )
+        
+    #     )
 
     #     except Exception as error:
 

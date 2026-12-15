@@ -7,6 +7,8 @@ from services.q10.obtener_recibo_pago_factura import (
     obtener_recibo_pago_factura
 )
 from services.q10.obtener_tercero import obtener_tercero
+from services.helisa.obtener_tercero import obtener_tercero_helisa
+from hooks.validar_consulta_tercero_helisa import validar_consulta_tercero_helisa
 from services.q10.obtener_estudiante import obtener_estudiante
 from hooks.validarDi import validar_documento_tercero
 from hooks.obtener_archivo_json import cargar_archivo
@@ -366,12 +368,17 @@ def generar_partida_doble(facturas):
 
         numero_factura = factura.get("Numero_factura")
 
+        fecha_actual = factura.get("Fecha_factura").split("T")[0]
+
+
         try:
 
-            # 1. Obtener tercero.
+            # 1. Obtener tercero de Q10.
             nombre, doc_id = obtener_datos_tercero(
                 factura
             )
+
+            
 
             # 2. Obtener centro de costo.
             centro_costo, codigo_cc = obtener_centro_costo(
@@ -521,6 +528,23 @@ def generar_partida_doble(facturas):
                 # -------------------------------------------------
                 if codigo_producto == "CGCR":
 
+                    response_http = obtener_tercero_helisa(fecha_actual, doc_id)
+
+                    resultado = validar_consulta_tercero_helisa(
+                            respuesta=response_http,
+                            identificacion=doc_id
+                        )
+                    
+                    proveedores = resultado.get("proveedores", [])
+                    
+                    codigo_proveedor = (
+                            proveedores[0].get("code")
+                            if proveedores
+                            else None
+                        )
+
+
+
                     # Valor del servicio: Valor_unidad * Cantidad.
                     valor_servicio = round(
                         producto["bruto"],
@@ -560,7 +584,13 @@ def generar_partida_doble(facturas):
                             "idThirdParty": doc_id,
                             "account": "28150701",
                             "userCode": 1,
-                            "taxBase": 0
+                            "taxBase": 0,
+                            "accountingTransactionSupplier": {
+                                "supplierCode": codigo_proveedor,
+                                "idVendor": "890200955",
+                                "paymentForm": 9,
+
+                            }
                         })
 
                     # Crédito del impuesto de la comisión.
@@ -579,7 +609,13 @@ def generar_partida_doble(facturas):
                             "idThirdParty": doc_id,
                             "account": "28150702",
                             "userCode": 1,
-                            "taxBase": 0
+                            "taxBase": 0,
+                            "accountingTransactionSupplier": {
+                                "supplierCode": codigo_proveedor,
+                                "idVendor": "890200955",
+                                "paymentForm": 9,
+
+                            }
                         })
 
                     # CGCR ya fue contabilizado en sus dos cuentas.

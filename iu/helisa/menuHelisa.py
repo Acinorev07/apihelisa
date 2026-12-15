@@ -1,5 +1,6 @@
 from hooks.limpiarPantalla import limpiar_pantalla
-from services.helisa.obtener_tercero import obtener_tercero
+from hooks.validar_consulta_tercero_helisa import validar_consulta_tercero_helisa
+from services.helisa.obtener_tercero import obtener_tercero_helisa
 from services.helisa.obtener_saldos_cuentas import obtener_saldos_cuenta
 from services.helisa.insertar_documento import insertar_documento
 from services.helisa.obtener_dcto_helisa import obtener_dcto_helisa
@@ -26,7 +27,7 @@ def menu_helisa():
             print("2: Lectura de saldos de una cuenta por terceros.")
             print("3: Insertar documento a helisa.")
             print("4: Obtener documento de helisa.")
-            print("5: Obtener documentos de helisa")
+            print("5: Obtener documentos de helisa.")
             print("6: Salir")
             
         
@@ -39,10 +40,15 @@ def menu_helisa():
 
                     fecha, docId = form_obtener_tercero()
                     
-                    response = obtener_tercero(fecha, docId)
+                    response = obtener_tercero_helisa(fecha, docId)
+
+                    consulta = validar_consulta_tercero_helisa(
+                         respuesta=response,
+                         identificacion=docId
+                    )
 
                     print(json.dumps(
-                            response.json(),
+                            consulta,
                             indent=4,
                             ensure_ascii=False,
                         ))
@@ -193,8 +199,6 @@ def menu_helisa():
                     print(f"\nError en la ejecución: {str(e)}")
 
                 input("\nPresiona ENTER para continuar...")
-
-                
 
 
             elif opcion == 6:
