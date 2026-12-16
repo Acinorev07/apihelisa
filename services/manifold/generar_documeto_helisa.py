@@ -523,26 +523,25 @@ def generar_partida_doble(facturas):
 
                 codigo_producto = producto["codigo"]
 
+                response_http = obtener_tercero_helisa(fecha_actual, doc_id)
+                
+                resultado = validar_consulta_tercero_helisa(
+                        respuesta=response_http,
+                        identificacion=doc_id
+                    )
+                
+                proveedores = resultado.get("proveedores", [])
+                
+                codigo_proveedor = (
+                        proveedores[0].get("code")
+                        if proveedores
+                        else None
+                    )
+
                 # -------------------------------------------------
                 # CONTABILIZACIÓN ESPECIAL PARA CGCR
                 # -------------------------------------------------
                 if codigo_producto == "CGCR":
-
-                    response_http = obtener_tercero_helisa(fecha_actual, doc_id)
-
-                    resultado = validar_consulta_tercero_helisa(
-                            respuesta=response_http,
-                            identificacion=doc_id
-                        )
-                    
-                    proveedores = resultado.get("proveedores", [])
-                    
-                    codigo_proveedor = (
-                            proveedores[0].get("code")
-                            if proveedores
-                            else None
-                        )
-
 
 
                     # Valor del servicio: Valor_unidad * Cantidad.
@@ -663,21 +662,47 @@ def generar_partida_doble(facturas):
                 # Crédito de la cuenta original del producto.
                 if valor_credito > 0:
 
-                    transactions.append({
-                        "nature": {
-                            "tag": "C"
-                        },
-                        "costCenter": centro_costo,
-                        "concept": concepto,
-                        "accountingClass": {
-                            "value": accounting_class
-                        },
-                        "value": valor_credito,
-                        "idThirdParty": doc_id,
-                        "account": producto["cuenta"],
-                        "userCode": 1,
-                        "taxBase": 0
-                    })
+
+                    if producto["cuenta"] == "28150603" or producto["cuenta"] == "28150604":
+
+                         transactions.append({
+                                        "nature": {
+                                            "tag": "C"
+                                        },
+                                        "costCenter": centro_costo,
+                                        "concept": concepto,
+                                        "accountingClass": {
+                                            "value": accounting_class
+                                        },
+                                        "value": valor_credito,
+                                        "idThirdParty": doc_id,
+                                        "account": producto["cuenta"],
+                                        "userCode": 1,
+                                        "taxBase": 0,
+                                        "accountingTransactionSupplier": {
+                                            "supplierCode": codigo_proveedor,
+                                            "idVendor": "890200955",
+                                            "paymentForm": 9,
+            
+                                        }
+                                    })
+                    else:
+
+                        transactions.append({
+                            "nature": {
+                                "tag": "C"
+                            },
+                            "costCenter": centro_costo,
+                            "concept": concepto,
+                            "accountingClass": {
+                                "value": accounting_class
+                            },
+                            "value": valor_credito,
+                            "idThirdParty": doc_id,
+                            "account": producto["cuenta"],
+                            "userCode": 1,
+                            "taxBase": 0
+                        })
 
         except Exception as error:
 

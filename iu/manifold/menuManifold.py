@@ -76,8 +76,8 @@ def menu_manifold():
                     clasificacion_sin_recibo = None
 
                     params = {
-                        "fecha_inicio": "2026-12-09",
-                        "fecha_fin": "2026-12-09",
+                        "fecha_inicio": "2026-12-15",
+                        "fecha_fin": "2026-12-15",
                         "codigo_persona": "",
                         "consecutivo_tercero": "",
                         "codigo_producto": "",
@@ -639,30 +639,6 @@ def menu_manifold():
 
                     if not facturas_contabilizar:
                         print("\nNo hay facturas para contabilizar.")
-
-
-
-                    # print("\nFacturas Pasivos: ")
-                    # print(json.dumps(
-                    #     facturas_pasivos,
-                    #     indent=4,
-                    #     ensure_ascii=False
-                    # ))
-
-
-                    # print("\nFacturas a contabilizar: ")
-                    # print(json.dumps(
-                    #     facturas_contabilizar,
-                    #     indent=4,
-                    #     ensure_ascii=False
-                    # ))                 
-
-                    # for factura in facturas_pasivos:
-
-                    #     doc_id = factura.get("Numero_identificacion_estudiante")
-                    #     nombre = factura.get("Nombre_completo_estudiante")
-                    #     print("\nFacturas Pasivos: ")
-                    #     print(f"Nombre: {nombre} | doc_id {doc_id}")
 
                     else:
                         try:
